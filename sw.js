@@ -11,7 +11,7 @@
    on stale cached JS/CSS.
    ========================================================= */
 
-const CACHE_NAME = "rampur-free-tuition-v50";
+const CACHE_NAME = "rampur-free-tuition-v51";
 
 const APP_SHELL = [
     "./",
@@ -23,6 +23,8 @@ const APP_SHELL = [
     "./absence-streak.js",
     "./event-reminders.js",
     "./event-reminders.css",
+    "./absent-reminders.js",
+    "./absent-reminders.css",
     "./icons/icon-192.png",
     "./icons/icon-512.png"
 ];

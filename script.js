@@ -1257,6 +1257,11 @@ async function initApp() {
         window.checkPendingEventReminders();
     }
 
+    // Client-only 7+ day absence sheet (after events if both apply).
+    if (typeof window.checkPendingAbsentReminders === "function") {
+        window.checkPendingAbsentReminders();
+    }
+
     if (!appEventsBound) {
         appEventsBound = true;
         // Stage 8H-5b: every automatic trigger says where it came from, so only
