@@ -1252,6 +1252,11 @@ async function initApp() {
     // itself prompts for notification permission.
     refreshNotificationUI();
 
+    // Client-only event reminders (today / tomorrow). Safe offline.
+    if (typeof window.checkPendingEventReminders === "function") {
+        window.checkPendingEventReminders();
+    }
+
     if (!appEventsBound) {
         appEventsBound = true;
         // Stage 8H-5b: every automatic trigger says where it came from, so only
@@ -6428,7 +6433,7 @@ function renderEvents(){
         if(ev.location) meta.push(`<span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6 7-11a7 7 0 10-14 0c0 5 7 11 7 11zM12 12a2 2 0 100-4 2 2 0 000 4z"/></svg>${escapeHTML(ev.location)}</span>`);
         meta.push(`<span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Added by: Owner</span>`);
         return `
-<div class="event-card event-priority-${escapeHTML(priority)}">
+<div class="event-card event-priority-${escapeHTML(priority)}" data-event-id="${escapeHTML(ev.id)}" id="event-card-${escapeHTML(ev.id)}">
 <div class="ev-chips">
 <span class="ev-chip ${typeClass}">${eventTypeIcon(ev.type)} ${escapeHTML(ev.type)}</span>
 <span class="ev-chip ev-aud">${escapeHTML(ev.targetGroup ? "Group " + ev.targetGroup : "All Students")}</span>

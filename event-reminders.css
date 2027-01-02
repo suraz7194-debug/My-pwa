@@ -1,0 +1,182 @@
+/* =====================================================
+   EVENT REMINDERS — mobile bottom sheet
+   ===================================================== */
+
+.er-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 4800;
+    background: rgba(15, 23, 42, 0.55);
+}
+
+.er-backdrop.rft-add-hidden,
+.er-sheet.rft-add-hidden {
+    display: none !important;
+}
+
+.er-sheet {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 4801;
+    max-height: 88vh;
+    overflow: auto;
+    box-sizing: border-box;
+    padding: 8px 16px calc(16px + env(safe-area-inset-bottom, 0px));
+    background: #fff;
+    border-radius: 18px 18px 0 0;
+    box-shadow: 0 -8px 30px rgba(15, 23, 42, 0.28);
+    animation: erUp 0.22s ease-out;
+}
+
+@keyframes erUp {
+    from {
+        transform: translateY(24px);
+        opacity: 0.6;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+body.er-open {
+    overflow: hidden;
+}
+
+.er-handle {
+    display: block;
+    width: 44px;
+    height: 4px;
+    margin: 0 auto 12px;
+    border-radius: 2px;
+    background: #cbd5e1;
+}
+
+.er-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.er-icon {
+    flex: none;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    background: #eff6ff;
+    font-size: 24px;
+}
+
+.er-head-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.er-eyebrow {
+    margin: 0 0 2px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: #64748b;
+    text-transform: uppercase;
+}
+
+.er-head-text h3 {
+    margin: 0;
+    font-size: 18px;
+    line-height: 1.25;
+    color: #0f172a;
+    font-weight: 800;
+    word-break: break-word;
+}
+
+.er-close {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid #93c5fd;
+    background: #eff6ff;
+    color: #1d4ed8;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.er-body {
+    margin-bottom: 16px;
+}
+
+.er-when {
+    display: inline-block;
+    margin: 0 0 8px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: #fef3c7;
+    color: #92400e;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.er-meta {
+    margin: 0 0 10px;
+    font-size: 14px;
+    line-height: 1.45;
+    color: #475569;
+}
+
+.er-summary {
+    margin: 0;
+    padding: 12px;
+    border-radius: 12px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #334155;
+}
+
+.er-summary.rft-add-hidden {
+    display: none !important;
+}
+
+.er-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.er-btn {
+    width: 100%;
+    min-height: 52px;
+    border: 0;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.er-btn-primary {
+    background: #2563eb;
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(37, 99, 235, 0.3);
+}
+
+.er-btn-secondary {
+    background: #fff;
+    color: #1e40af;
+    border: 1.5px solid #93c5fd;
+}
+
+/* Brief highlight when navigating from the reminder sheet */
+.event-card.er-highlight {
+    outline: 3px solid #2563eb;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 6px rgba(37, 99, 235, 0.18), 0 4px 16px rgba(15, 23, 42, 0.12);
+    transition: outline-color 0.2s ease, box-shadow 0.2s ease;
+}

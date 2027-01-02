@@ -21,6 +21,8 @@ const APP_SHELL = [
     "./script.js",
     "./offline-core.js",
     "./absence-streak.js",
+    "./event-reminders.js",
+    "./event-reminders.css",
     "./icons/icon-192.png",
     "./icons/icon-512.png"
 ];
