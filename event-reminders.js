@@ -120,8 +120,8 @@
 
     function badgeText(dateStr) {
         const t = localToday();
-        if (dateStr === t) return "Upcoming Event (Today)";
-        if (dateStr === localTomorrow()) return "Upcoming Event (1 Day Left)";
+        if (dateStr === t) return "Upcoming Event · Today";
+        if (dateStr === localTomorrow()) return "Upcoming Event · 1 Day Left";
         return "Upcoming Event";
     }
 
@@ -130,6 +130,18 @@
         if (dateStr === localToday()) return "Today — " + long;
         if (dateStr === localTomorrow()) return "Tomorrow — " + long;
         return long;
+    }
+
+    /* Only real note text — never booleans, "true"/"yes", or empty. */
+    function safeNoteText(value) {
+        if (value === null || value === undefined) return "";
+        if (typeof value === "boolean") return "";
+        if (typeof value === "number" && !isFinite(value)) return "";
+        const s = String(value).trim();
+        if (!s) return "";
+        const lower = s.toLowerCase();
+        if (lower === "true" || lower === "false" || lower === "yes" || lower === "no") return "";
+        return s.length > 220 ? s.slice(0, 217) + "…" : s;
     }
 
     function eligibleEvents() {
@@ -251,8 +263,7 @@
         cardEl.querySelector("#erLocation").textContent = loc;
         setRow("erRowLocation", loc);
 
-        let agenda = (ev.description || "").trim();
-        if (agenda.length > 220) agenda = agenda.slice(0, 217) + "…";
+        const agenda = safeNoteText(ev.description);
         cardEl.querySelector("#erAgenda").textContent = agenda;
         setRow("erRowAgenda", agenda);
     }

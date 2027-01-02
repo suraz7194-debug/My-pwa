@@ -11,7 +11,7 @@
    on stale cached JS/CSS.
    ========================================================= */
 
-const CACHE_NAME = "rampur-free-tuition-v49";
+const CACHE_NAME = "rampur-free-tuition-v50";
 
 const APP_SHELL = [
     "./",
